@@ -29,12 +29,12 @@ build/$(REGION)/78-C%.gbc: build/$(REGION)/78-C%.o
 build/$(REGION)/78-C%.z80: build/$(REGION)/78-C%.gbc
 	python3 ../scripts/stripgbc.py $< $@
 build/$(REGION)/78-C%.vpk: build/$(REGION)/78-C%.z80
-	../bin/nedc/v1.4/nevpk -c -i $< -o $@
+	../bin/nedc/v1.4.1/nevpk -c -i $< -o $@
 
 # Sub maps 78-CXXX-01.raw -> 78-CXXX so the tool output matches what make is looking for
-#../bin/nedc/v1.4/nedcmake -i $< -o $(subst -01.raw,,$@) -type 1 -region 1
 build/$(REGION)/78-C%-01.raw: build/$(REGION)/78-C%.vpk
-	../bin/nedc/v1.4/nedcmake -i $< -o $(subst -01.raw,,$@) -type 1 -region 1 -save 1 -fill 1 -name $(basename $(notdir $<))
+	../bin/nedc/v1.4.1/nedcmake -i $< -o $(subst -01.raw,,$@) -type 1 -region 1
+	#../bin/nedc/v1.4.1/nedcmake -i $< -o $(subst -01.raw,,$@) -type 1 -region 1 -save 1 -fill 1 -name $(basename $(notdir $<))
 
 build/$(REGION)/78-C%.bmp: build/$(REGION)/78-C%-01.raw
 	../bin/nedc/v1.4.1/raw2bmp -i $< -o $(subst .bmp,,$@) -dpi 600
